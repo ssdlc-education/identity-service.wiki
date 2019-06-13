@@ -4,6 +4,7 @@
 We used bootstrap and HTML to write the static pages and used Go to render the pages and interact with backend api through http request.
 
 ## Backend architecture tree
+```
 ├── README.md
 ├── identity.sqlite
 ├── pom.xml
@@ -81,4 +82,5 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
         └── webapp
             └── WEB-INF
                 └── web.xml
+```
 
