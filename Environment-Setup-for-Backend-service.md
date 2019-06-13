@@ -11,6 +11,19 @@ https://golang.org/doc/install
 ## Install java environment
 The default java download source in Java official website is JDK 12 which may cause some problems when run our environment. You need to install JDK 8 and switch the JDK version to JDK 8 to run our project.
 To get JDK 8, the source is https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+
+You may need to register an Oracle account to download older version of JDK, this is not complex and please register an oracle account. 
+
+If you have installed another JDK before, you need to switch to JDK 8 to ensure that our project could run properly. 
+
+### Direction of checking and switching JDK version
+
+1. type 
+```
+java --version 
+```
+to check the current version of Java.
+
 ## Install jetty and sqlite
 
 
