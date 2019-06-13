@@ -4,13 +4,11 @@ Hi every one, this is the steps you need to follow to set up the environment and
 # Environment setup 
 ## Install Go environment
 ### Install Go on Mac
-1. Download the package from the golang website and run the package and follow the directions.
-https://golang.org/dl/
-2. You could also install it in the command line in Linux and follow the instructions on the golang official website.
-https://golang.org/doc/install
+1. Download the [Go Package](https://golang.org/dl/) from the golang website and run the package and follow the directions.
+2. You could also install it in the command line in Linux and follow the instructions on the [Golang Official Website](https://golang.org/doc/install).
 ## Install java environment
 The default java download source in Java official website is JDK 12 which may cause some problems when run our environment. You need to install JDK 8 and switch the JDK version to JDK 8 to run our project.
-To get JDK 8, the source is https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+To get [JDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html),  
 After download the package, follow the instruction to continue install until complete. 
 Type "java" in the terminal to ensure that java is installed correctly.
 You may need to register an Oracle account to download older version of JDK, this is not complex and please register an oracle account. 
