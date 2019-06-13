@@ -46,9 +46,46 @@ open the ```~/.bash_profile``` and add the following command.
 ```
 export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
 ```
+And then execute the following command in the terminal to save the changes.
+```
+source .bash_profile
+```
+Run ```java -version``` command again to check whether the JDK has been setup correctly. 
+
+## Install homebrew, maven, and wget incase that you did not install them.
+Install homebrew by executing the following command. 
+```
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+And then install the maven and wget
+```
+brew install maven wget
+```
+Install the openapi tools
+```
+brew install openapi-generator
+```
+More information about openapi are as follows: https://openapi-generator.tech/
+
 
 
 ## Install jetty and sqlite
+1. Use homebrew to install the sqlite
+```
+brew install sqlite
+```
+2. jetty could be installed and configured by maven automatically.
+
+# Run the project.
+## Use your IDE to open our project
+We recommend to use IDEA IntelliJ to run our project, unzip our project and open with it with IntelliJ. 
+Open the auto import option so that the IDE could import all the settings from maven dependencies automatically.
+
+## Use maven command to run the project
+First run ```mvn package``` command in the terminal to see if there is anything run when building this project. 
+If nothing error happened in the log. Continue to run ```mvn jetty:run``` to start run the project. 
+
+
 
 
 
