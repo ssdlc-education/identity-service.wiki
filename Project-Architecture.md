@@ -88,7 +88,7 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
 # identity.sqlite
 This is the database file, all the data stored in this database and java interact with this database.
 # Pom.xml
-Pom is the file which tell maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
+pom.xml is the file which tell maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
 
 # scr folder 
 source folder contains the information that we need to write our java code, and implement different services. The following would explain how the function and the roles of different layer of services. 
