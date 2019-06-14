@@ -1,6 +1,6 @@
 The following are the steps for setting up the environment and run the project.
 
-### Get the code
+### Get the Code
 
 ```Shell
 git clone https://github.com/verizon-media-2019-ais3/identity-backend.git
