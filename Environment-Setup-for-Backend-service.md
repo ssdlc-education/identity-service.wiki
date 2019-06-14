@@ -84,7 +84,8 @@ We recommend to use IDEA IntelliJ to run our project, unzip our project and open
 Open the auto import option so that the IDE could import all the settings from maven dependencies automatically.
 
 ## Use maven command to run the project
-First run ```Shell mvn package``` command in the terminal to see if there is anything run when building this project. 
+First run ```Shell 
+mvn package``` command in the terminal to see if there is anything run when building this project. 
 If nothing error happened in the log. Continue to run ```Shell mvn jetty:run``` to start run the project. 
 
 
