@@ -49,7 +49,7 @@ List all the JDKs installed on your local machine.
 
 If JDK 1.8 exists, you could continue to configure the default JDK. 
 
-Add `JDK_HOME` to bash profile.
+Add `JAVA_HOME` to bash profile.
 
 ```Shell
 echo 'export JAVA_HOME=/usr/libexec/java_home -v 1.8' >> ~/.bash_profile
