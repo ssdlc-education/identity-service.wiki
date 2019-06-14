@@ -19,13 +19,13 @@ If you have installed another JDK before, you need to switch to JDK 8 to ensure 
 ### Direction of checking and switching JDK version
 
 1. type 
-```
+```Shell
 java -version 
 ```
 to check the current version of Java.
 
 If the out put is
-```
+```Shell
 java version "1.8.0_211"
 Java(TM) SE Runtime Environment (build 1.8.0_211-b12)
 ```
@@ -34,33 +34,33 @@ The version is correct.
 Otherwise you need to configure default JDK version. 
 The steps are as follows.
 1. check the JDK environment which already installed in your computer.
-```
+```Shell
 /usr/libexec/java_home -V
 ```
 If  JDK 1.8 exists, we could continue to configure the default JDK.
 
 1. Add environment variable in the bash file. 
 open the ```~/.bash_profile``` and add the following command.
-```
+```Shell
 export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
 ```
 And then execute the following command in the terminal to save the changes.
-```
+```Shell
 source .bash_profile
 ```
-Run ```java -version``` command again to check whether the JDK has been setup correctly. 
+Run ```Shell java -version``` command again to check whether the JDK has been setup correctly. 
 
 ## Install homebrew, maven, and wget incase that you did not install them.
 Install homebrew by executing the following command. 
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
+```Shell
 And then install the maven and wget
-```
+```Shell
 brew install maven wget
-```
+```Shell
 Install the openapi tools
-```
+```Shell
 brew install openapi-generator
 ```
 More information about openapi are as follows: https://openapi-generator.tech/
@@ -69,7 +69,7 @@ More information about openapi are as follows: https://openapi-generator.tech/
 
 ## Install jetty and sqlite
 1. Use homebrew to install the sqlite
-```
+```Shell
 brew install sqlite
 ```
 2. jetty could be installed and configured by maven automatically.
@@ -82,7 +82,6 @@ Open the auto import option so that the IDE could import all the settings from m
 ## Use maven command to run the project
 First run ```mvn package``` command in the terminal to see if there is anything run when building this project. 
 If nothing error happened in the log. Continue to run ```mvn jetty:run``` to start run the project. 
-
 
 
 
