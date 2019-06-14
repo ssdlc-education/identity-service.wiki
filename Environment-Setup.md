@@ -14,7 +14,9 @@ If you dont have Homebrew, install it by running the following command.
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Remember to check whether `$PATH`is correctly set. Run the following command to check if successfully installed.
+Remember to check whether `$PATH`is correctly set. 
+
+Run the following command to check if Golang package has been successfully installed.
 
 ```Shell
 go env
