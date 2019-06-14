@@ -34,5 +34,5 @@ To simply, you can run in one command:
 mvn clean package jetty:run
 ``` 
 
-We recommend using IDEA IntelliJ to run our project. Open the auto-import option so that the IDE could import all the settings from maven dependencies automatically.
+We recommend using [IDEA IntelliJ](https://www.jetbrains.com/idea/) to run our project. Open the auto-import option so that the IDE could import all the settings from maven dependencies automatically.
 
