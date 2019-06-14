@@ -4,7 +4,6 @@
 
 The following are the steps you need to follow to set up the environment and run the project.
 
----
 ### Install Go
 1. Download [Golang](https://golang.org/dl/) package from official release and install following the directions.
 2. As alternative, Golang can be installed by command line instructions:
