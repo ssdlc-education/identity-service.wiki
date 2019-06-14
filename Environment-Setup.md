@@ -8,6 +8,12 @@ The following are the steps you need to follow to set up the environment and run
 brew install go # MacOS Homebrew
 sudo apt-get install go # Ubuntu
 ```
+If you dont have Homebrew, install it by running the following command.
+
+```Shell
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
 Remember to check whether `$PATH`is correctly set. Run the following command to check if successfully installed.
 
 ```Shell
