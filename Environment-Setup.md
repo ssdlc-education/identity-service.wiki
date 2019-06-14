@@ -44,8 +44,8 @@ If JDK 1.8 exists, you could continue to configure the default JDK.
 Add `JDK_HOME` to bash profile.
 
 ```Shell
-echo 'export JAVA_HOME=/usr/libexec/java_home -v 1.8' >> `~/.bash_profile
-source .bash_profile
+echo 'export JAVA_HOME=/usr/libexec/java_home -v 1.8' >> ~/.bash_profile
+source ~/.bash_profile
 ```
 
 Run ```java -version``` again to check whether the default JDK has been setup correctly. 
