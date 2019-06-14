@@ -9,8 +9,8 @@ The following are the steps you need to follow to set up the environment and run
 2. As an alternative, Golang can be installed by command line instructions:
 
 ```Shell
-$brew install go # MacOS
-$sudo apt-get install go # Ubuntu
+brew install go # MacOS Homebrew
+sudo apt-get install go # Ubuntu
 ```
 Remember to check whether `$PATH`is correctly set. Run the following command to check if successfully installed.
 
