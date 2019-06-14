@@ -15,7 +15,7 @@ sudo apt-get install go # Ubuntu
 Remember to check whether `$PATH`is correctly set. Run the following command to check if successfully installed.
 
 ```Shell
-$go env
+go env
 ```
 
 Instructions for various platforms are documented at the [Golang Official Website](https://golang.org/doc/install). 
