@@ -62,7 +62,7 @@ brew install maven
 brew install openapi-generator
 ```
 
-We use OpenAPI as the interface to set up the communication standard between the frontend and backend. To get a taste about how it works, see this [tutorial] (https://app.swaggerhub.com/help/tutorials/openapi-3-tutorial) bout OpenAPI 3.0.
+We use OpenAPI as the interface to set up the communication standard between the frontend and backend. To get a taste about how it works, see this [tutorial](https://app.swaggerhub.com/help/tutorials/openapi-3-tutorial) bout OpenAPI 3.0.
 
 ### Install SQLite
 ```Shell
