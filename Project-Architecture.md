@@ -90,10 +90,19 @@ This is the database file, all the data stored in this database and java interac
 ### Pom.xml
 pom.xml is the file that tells maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
 
-### scr folder 
+### src folder 
 source folder contains the information that we need to write our java code, and implement different services. The following would explain how this function and the roles of a different layer of services. 
 java folder holds all the java code.  
 
 resources folder holds all API definition resources, the mapper from java object and functions to the SQL data source and database operations. And also some xml configuration files about database configuration and so on.
+
+The identity folder contains all the identity-related services such as create an account, how to deal with key and session, how to prevent unlimited trying for the password. Also, this contains the implementation of interact with the database. 
+
+The account folder contains interfaces related to the account operation which defines the functions need to be implemented about the account.
+
+The 
+### target folder
+
+### 
 
 
