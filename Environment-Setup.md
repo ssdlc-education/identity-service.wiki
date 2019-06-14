@@ -1,7 +1,3 @@
-
-
-# Environment Setup 
-
 The following are the steps you need to follow to set up the environment and run the project.
 
 ### Install Go
