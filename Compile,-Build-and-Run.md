@@ -1,4 +1,3 @@
-# Compile, Build, Run.
 The following are the steps for setting up the environment and run the project.
 
 ### Get the code
