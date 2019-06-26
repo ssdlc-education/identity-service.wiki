@@ -103,8 +103,8 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
 ```
 
 ## Detail Explanation the Services
-### identity.sqlite
-This is the database file, all the data stored in this database and Java interact with this database.
+###api.yml
+This file used openapi regulation to define the api in detail and all the api implementation should strictly follow the definition in this file. 
 ### Pom.xml
 pom.xml is the file that tells maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
 
@@ -116,16 +116,17 @@ resources folder holds all API definition resources, the mapper from java object
 
 The identity folder contains all the identity-related services such as create an account, how to deal with key and session, how to prevent unlimited trying for the password. Also, this contains the implementation of interact with the database. 
 
-The identity class is the object which holds the user identity, which contains variety of different service associated with this object, we could do the account operation by calling the account service, we could store the data to the database by calling the store service and we could maintain the session to the clients by using session service. 
+The identity class is the object which holds the user identity, which contains a variety of different service associated with this object, we could do the account operation by calling the account service, we could store the data to the database by calling the store service and we could maintain the session to the clients by using session service. 
 
 Also, the other class IdentityError and IdentityExcepion is about the error handling class associated with the Identity class. 
 
 #### Account 
+The account service is defined as an interface here since the account information should not be exposed directly to the upper-level service so the account service implementation is laid on the storage layer which directly connects to the database to ensure the security.
 #### Challenge
 #### Credential
 The credential service is used to do things to generate credentials to maintain the session status. it could generate a secret key by using JWT package. The credential method also holds the valid time period for a certain credential object. The credential service could also validate this credential is valid or not.
 #### Key
-The key service is called by credential service, it would store and read the key from the server's file system. When having a new key, it would store the key locally as a key file.  
+The key service is called by credential service, it would store and read the key from the server's file system. When having a new key, it would store the key locally as a key file. The key service is mainly about dealing with the key file. 
 #### Session
 The session service, the credential service, and the key service are coherent to each other, the session needs a credential to maintain such as the start time, expire time and its token, and credential service to generate a secret key to encrypt essential information. The session object contains a user name and the password and the credential linked to this account. It also contains methods to get, set its value and generates new credential information. 
 #### Storage
