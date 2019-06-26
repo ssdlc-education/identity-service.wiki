@@ -127,24 +127,14 @@ The credential service is used to do things to generate credentials to maintain 
 #### Key
 The key service is called by credential service, it would store and read the key from the server's file system. When having a new key, it would store the key locally as a key file.  
 #### Session
-The session service, the credential service, and the key service are coherent to each other, the session needs a credential to maintain such as the start time, expire time and its token, and credential service to generate a secret key to encrypt essential information. 
+The session service, the credential service, and the key service are coherent to each other, the session needs a credential to maintain such as the start time, expire time and its token, and credential service to generate a secret key to encrypt essential information. The session object contains a user name and the password and the credential linked to this account. It also contains methods to get, set its value and generates new credential information. 
 #### Storage
-The storage service is the connection between the Java run time and the database system. We used MyBatis to do the ORM the temporary data to the SQLite database. The class in the SQL folder is translating the operation about the account to the database operation. And the account-mapper.xml file in the resource folder also did the mapping between the account object and the account table in the database. 
+The storage service is the connection between the Java run time and the database system. We used MyBatis to do the ORM which persists temporary data to the SQLite database. The class in the SQL folder is translating the operation about the account to the database operation. And the account-mapper.xml file in the resource folder also did the mapping between the account object parameters and the account table in the database. 
 Also, password abuse detection is implemented in the storage service, if the password is wrong we would record the maximum trial times in the database, and if the trial times is larger than 5, the account would be locked. And the session service would return an error message which told the client that the account was locked. 
-
-
-
-
-
-
-
-
-
-
-
 
 #### System 
 #### Token
+We need to send a token to the client to set the cookie in the client's browser, so the token service would generate the token by using the secret key. The token data structure also contains the valid period of the token, the string of token to be given to the client. The toString() method would use the private key and other relevant information to generate an encrypted token. It also contains a method to validate whether the token is currently valid.  
 
 ### org.openapitools.api folder
 #### Factories
