@@ -116,11 +116,19 @@ resources folder holds all API definition resources, the mapper from java object
 
 The identity folder contains all the identity-related services such as create an account, how to deal with key and session, how to prevent unlimited trying for the password. Also, this contains the implementation of interact with the database. 
 
-The account folder contains interfaces related to the account operation which defines the functions need to be implemented about the account.
+#### Account folder
+#### Challenge
+#### Credential
+#### Key
+#### Session
+#### Storage
+#### System
+#### Token
+
 
 The 
 ### target folder
-
+The target folder contains the files which were generated after compilation. So there is no need to care about those files.
 ### 
 
 
