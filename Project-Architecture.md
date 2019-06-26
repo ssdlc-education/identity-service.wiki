@@ -1,7 +1,7 @@
 # Project Architecture and Data Flow
 
 ## Frontend Design
-We used bootstrap and HTML to write the static pages and used Go to render the pages and interact with backend API through HTTP request.
+We used bootstrap and HTML to write the static pages and used Go to render the pages and interact with backend API through HTTP requests.
 
 ## Backend architecture tree
 ```
@@ -104,15 +104,15 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
 
 ## Detail Explanation the Services
 ### identity.sqlite
-This is the database file, all the data stored in this database and java interact with this database.
+This is the database file, all the data stored in this database and Java interact with this database.
 ### Pom.xml
 pom.xml is the file that tells maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
 
 ### src folder 
-source folder contains the information that we need to write our java code, and implement different services. The following would explain how this function and the roles of a different layer of services. 
-java folder holds all the java code.  
+source folder contains the information that we need to write our Java code, and implement different services. The following would explain how this function and the roles of a different layer of services. The main folder contains the main code and the test code is used for the automatic test, we used JMockit to do the test automation. 
+Java folder holds all the java code.  
 
-resources folder holds all API definition resources, the mapper from java object and functions to the SQL data source and database operations. And also some xml configuration files about database configuration and so on.
+resources folder holds all API definition resources, the mapper from java object and functions to the SQL data source and database operations. And also some XML configuration files about database configuration and so on.
 
 The identity folder contains all the identity-related services such as create an account, how to deal with key and session, how to prevent unlimited trying for the password. Also, this contains the implementation of interact with the database. 
 
@@ -124,6 +124,12 @@ The identity folder contains all the identity-related services such as create an
 #### Storage
 #### System
 #### Token
+
+### org.openapitools.api folder
+#### Factories
+Those classes generate objects to implement the openapi and create a new service. 
+#### Impl
+The class in this folder contains the implementation of methods to handle the request in the API definition. Such as the class AccountsApiServiceImpl implements the API of getting the accountIdGet method which handles the request of getting information by the account id. The logic in each method is defined by ourselves. We could call the relevant service defined before to implement the logic.  
 
 
 The 
