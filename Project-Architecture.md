@@ -120,14 +120,29 @@ The identity class is the object which holds the user identity, which contains v
 
 Also, the other class IdentityError and IdentityExcepion is about the error handling class associated with the Identity class. 
 
-#### Account folder
+#### Account 
 #### Challenge
 #### Credential
+The credential service is used to do things to generate credentials to maintain the session status. it could generate a secret key by using JWT package. The credential method also holds the valid time period for a certain credential object. The credential service could also validate this credential is valid or not.
 #### Key
+The key service is called by credential service, it would store and read the key from the server's file system. When having a new key, it would store the key locally as a key file.  
 #### Session
-The session service 
+The session service, the credential service, and the key service are coherent to each other, the session needs a credential to maintain such as the start time, expire time and its token, and credential service to generate a secret key to encrypt essential information. 
 #### Storage
 The storage service is the connection between the Java run time and the database system. We used MyBatis to do the ORM the temporary data to the SQLite database. The class in the SQL folder is translating the operation about the account to the database operation. And the account-mapper.xml file in the resource folder also did the mapping between the account object and the account table in the database. 
+Also, password abuse detection is implemented in the storage service, if the password is wrong we would record the maximum trial times in the database, and if the trial times is larger than 5, the account would be locked. And the session service would return an error message which told the client that the account was locked. 
+
+
+
+
+
+
+
+
+
+
+
+
 #### System 
 #### Token
 
