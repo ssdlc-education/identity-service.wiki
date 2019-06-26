@@ -116,13 +116,19 @@ resources folder holds all API definition resources, the mapper from java object
 
 The identity folder contains all the identity-related services such as create an account, how to deal with key and session, how to prevent unlimited trying for the password. Also, this contains the implementation of interact with the database. 
 
+The identity class is the object which holds the user identity, which contains variety of different service associated with this object, we could do the account operation by calling the account service, we could store the data to the database by calling the store service and we could maintain the session to the clients by using session service. 
+
+Also, the other class IdentityError and IdentityExcepion is about the error handling class associated with the Identity class. 
+
 #### Account folder
 #### Challenge
 #### Credential
 #### Key
 #### Session
+The session service 
 #### Storage
-#### System
+The storage service is the connection between the Java run time and the database system. We used MyBatis to do the ORM the temporary data to the SQLite database. The class in the SQL folder is translating the operation about the account to the database operation. And the account-mapper.xml file in the resource folder also did the mapping between the account object and the account table in the database. 
+#### System 
 #### Token
 
 ### org.openapitools.api folder
@@ -131,8 +137,6 @@ Those classes generate objects to implement the openapi and create a new service
 #### Impl
 The class in this folder contains the implementation of methods to handle the request in the API definition. Such as the class AccountsApiServiceImpl implements the API of getting the accountIdGet method which handles the request of getting information by the account id. The logic in each method is defined by ourselves. We could call the relevant service defined before to implement the logic.  
 
-
-The 
 ### target folder
 The target folder contains the files which were generated after compilation. So there is no need to care about those files.
 ### 
