@@ -3,6 +3,9 @@
 ## Frontend Design
 We used bootstrap and HTML to write the static pages and used Go to render the pages and interact with backend API through HTTP requests.
 
+## Flowchart and Explanation
+![Create Account ](http://www.websequencediagrams.com/?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDoAGQhhABoHABEIIC0-ICtCYWNrABEUbm90ZSBvdmVyIAAZCUdlbmVyAD4LIElECgA4ByAtPiBEYXRhYmFzZTogSW5zZXJ0IHJlY29yZAAbCC0-LQCBCApTdWNjZXNzAFIUU2VuZCBlbWFpbCB3aXRoIE9UUACBKQktPi1Vc2VyADcJIHBhZ2UAIQZjb29raWUK&s=modern-blue)
+
 ## Backend architecture tree
 ```
 ├── README.md
@@ -103,9 +106,9 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
 ```
 
 ## Detail Explanation the Services
-### api.yml
+#### api.yml
 This file used openapi regulation to define the api in detail and all the api implementation should strictly follow the definition in this file. 
-### Pom.xml
+#### Pom.xml
 pom.xml is the file that tells maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
 
 ### src folder 
