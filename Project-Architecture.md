@@ -5,7 +5,8 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
 
 ## Flowchart and Explanation
 ![Create Account ](http://www.websequencediagrams.com/?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDoAGQhhABoHABEIIC0-ICtCYWNrABEUbm90ZSBvdmVyIAAZCUdlbmVyAD4LIElECgA4ByAtPiBEYXRhYmFzZTogSW5zZXJ0IHJlY29yZAAbCC0-LQCBCApTdWNjZXNzAFIUU2VuZCBlbWFpbCB3aXRoIE9UUACBKQktPi1Vc2VyADcJIHBhZ2UAIQZjb29raWUK&s=modern-blue)
-
+The process of creating account:
+- Wrapup the user's information as a JSON, and sent it through HTML form submission to the frontend go handler, and the go handler would parse it as payload through HTTP request, it would call the API of Java backend, the function to handle this is accountsPost method in the AccountsApiServiceImpl. In the handler, it would firstly create an Account object and store the data to the database. This function would call the session service to do the login and create a token for the frontend to set a cookie.
 ## Backend architecture tree
 ```
 ├── README.md
