@@ -5,9 +5,26 @@ We used bootstrap and HTML to write the static pages and used Go to render the p
 
 ## Flowchart and Explanation
 ![Create Account ](http://www.websequencediagrams.com/?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDoAGQhhABoHABEIIC0-ICtCYWNrABEUbm90ZSBvdmVyIAAZCUdlbmVyAD4LIElECgA4ByAtPiBEYXRhYmFzZTogSW5zZXJ0IHJlY29yZAAbCC0-LQCBCApTdWNjZXNzAFIUU2VuZCBlbWFpbCB3aXRoIE9UUACBKQktPi1Vc2VyADcJIHBhZ2UAIQZjb29raWUK&s=modern-blue)
-The process of creating account:
-- Wrapup the user's information as a JSON, and sent it through HTML form submission to the frontend go handler, and the go handler would parse it as payload through HTTP request, it would call the API of Java backend, the function to handle this is accountsPost method in the AccountsApiServiceImpl. In the handler, it would firstly create an Account object and store the data to the database. This function would call the session service to do the login and create a token for the frontend to set a cookie.
-## Backend architecture tree
+The process of creating an account:
+- Wrapup the user's information as a JSON, and sent it through HTML form submission to the frontend go handler
+- go handler parse it as payload through HTTP request, and call the API of Java backend
+- The function to handle this is accountsPost method in AccountsApiServiceImpl Class. In the handler, it would first create an Account object and store the data to the database. 
+- This function would call the session service to do the login and create a token for the frontend to set a cookie. 
+- The backend would generate a token on the Token Service class. Then, the backend would attach it to the header respond to the frontend.
+
+The process of Login:
+- User inputs the username and password and sends it to the backend.
+- The Java backend would create a session by calling the SessionApiServiceImpl class, and create a session by using SessionService.
+- By using the cookie to access, it would have access to the backend database and retrieve the user information. 
+- The service would return a cookie if the login was successful and the frontend handler would direct to the private profile page, if not successful, the Java backend service would record the trial times to prevent password trial abuse. 
+
+The process of View Profile:
+- User calls the frontend API and the frontend Go handler would access the Java backend API with a cookie retrieve from the browser.
+- With the right cookie, the backend service could call the accountsmeGet function in the AccountApiService successfully. The loginSession object would call the getAccount method to get the Account object so that the information of an account could be retrieved from the database and returned 
+to the frontend.
+- The frontend page would use the data to render the HTML template.
+
+
 ```
 ├── README.md
 ├── pom.xml
