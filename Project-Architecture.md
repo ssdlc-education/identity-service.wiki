@@ -24,6 +24,11 @@ The process of View Profile:
 to the frontend.
 - The frontend page would use the data to render the HTML template.
 
+The Process of Edit Profile
+- Front end user sends a request to the backend API and received the information about the user, frontend use the information to preload the information to be edited. 
+- After editing the token, the frontend Go handler sends the response with the token gets from the web browser to send the request. After successfully editing the user information, it redirects to the private profile to get the new information. 
+
+
 
 ```
 ├── README.md
