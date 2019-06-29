@@ -1,16 +1,20 @@
 ## High-Level Operation Flow
 
 ### Create Account
+<p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDoAGQhhABoHABEIIC0-ICtCYWNrABEUbm90ZSBvdmVyIAAZCUdlbmVyAD4LIElECgA4ByAtPiBEYXRhYmFzZTogSW5zZXJ0IHJlY29yZAAbCC0-LQCBCApTdWNjZXNzAFIUU2VuZCBlbWFpbCB3aXRoIE9UUACBKQktPi1Vc2VyADcJIHBhZ2UAIQZjb29raWUK&s=modern-blue" alt="diagramCreateAccount" style="width:800px;"/>
+</p>
 
-- Wrapup the user's information as a JSON, and sent it through HTML form submission to the frontend go handler
-- go handler parse it as payload through an HTTP request, and call the API of Java backend
+- Wrap up the user's information as a JSON, and sent it through HTML form submission to the frontend go handler
+- GO handler parses it as payload through an HTTP request, and call the API of Java backend.
 - The function to handle this is `accountsPost` method in AccountsApiServiceImpl Class. In the handler, it would first create an Account object and store the data to the database. 
 - This function would call the session service to do the login and create a token for the frontend to set a cookie. 
 - The backend would generate a token on the Token Service class. Then, the backend would attach it to the header respond to the frontend.
 
 ### Login
+<p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgTG9naW4KClVzZXItPitGcm9udGVuZDoAEQcACAggLT4gK0JhY2sAFwVDcmVhdGUgc2Vzc2lvbgoAEQcgLT4gRGF0YWJhc2U6IEdldCB1c2VyIHJlY29yZApub3RlIG92ZXIgAD4JVmVyaWZ5IHBhc3N3b3JkCmFsdCBJcyBhY3RpdmUATggtPi0AgQsKU3VjY2VzcyB3aXRoIGNvb2tpZQCBGgktPi1Vc2VyOiBQcm9maWxlIHBhZ2UAHQ1lbHNlIE5vdCBoYXZpbmcgdmVyaWZpZWQgZW1haWwAZwoAgXsKSGVyZSdzAGMHLCBidXQgbmUAKQgAOgZ5AHYLAHoGRQATCmljYXRpb24AgQYFCmVuZAo&s=modern-blue" style="width:800px;"/>
+</p>
 
 - A user inputs the `username` and `password` and sends it to the backend.
 - The Java backend would create a session by calling the `SessionApiServiceImpl` class and create a session by using `SessionService`.
@@ -18,28 +22,36 @@
 - The service would return a cookie if the login was successful and the frontend handler would direct to the private profile page, if not successful, the Java backend service would record the trial times to prevent password trial abuse. 
 
 ### View Private Profile:
+<p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmlldyBQcm9maWxlIFBhZ2UKClVzZXItPitGcm9udGVuZDogR2V0IHAAHAdwYWdlCgATCCAtPiArQmFjawAXEApub3RlIG92ZXIgABYJQ2hlY2sgY29va2llCgAuByAtPiBEYXRhYmFzZQBiBnJlY29yZAAYCC0-LQB9CgCBHwcAdQktPi1Vc2VyAA8K&s=modern-blue" style="width:800px;"/>
+</p>
 
 - A user calls the frontend API, and the frontend Go handler would access the Java backend API with a cookie retrieve from the browser.
 - With the right cookie, the backend service could call the accountsmeGet function in the AccountApiService successfully. The `LoggedInSession` object would call the getAccount method to get the Account object so that the information of an account could be retrieved from the database and returned to the frontend.
 - The frontend page would use the data to render the HTML template.
 
 ### Edit Profile
+<p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRWRpdCBQcm9maWxlCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBlZGl0IHAAHQYgcGFnZQoAGAgtPitCYWNrACEJYWNjb3VudAoADgctPi0AQApBABUHADIKAC4Nc3RhbmRhcmQgdG9rZW4AOAoAgQEKVAAUBQBxCi1Vc2VyOgCBOwYAgRIMIHdpdGggQ1NSRgBFBwCBRBFTdWJtaQCBUgYAgTYVAEcMCm5vdGUgb3ZlciAAgWIJVmFsaWRhdGUgY29va2llIGFuZABkDACBdQlEYXRhYmFzZTogVXAAKwUATAgAggwUU3VjY2VzcwCBTxIAgxYHAIJ0Bg&s=modern-blue" style="width:800px;"/>
+</p>
 
 - Front end user send a request to the backend API and received the information about the user; frontend uses the information to preload the information to be edited. 
 - After editing the token, the frontend Go handler sends the response with the token gets from the web browser to send the request. After successfully editing the user information, it redirects to the private profile to get the new information. 
 
 ### Update Password
+<p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmlldyBQcm9maWxlIFBhZ2UKClVzZXItPitGcm9udGVuZDogR2V0IHAAHAdwYWdlCgATCCAtPiArQmFjawAXEApub3RlIG92ZXIgABYJQ2hlY2sgY29va2llCgAuByAtPiBEYXRhYmFzZQBiBnJlY29yZAAYCC0-LQB9CgCBHwcAdQktPi1Vc2VyAA8K&s=modern-blue" style="width:800px;"/>
+</p>
 
 ### Verify Email
-
-<img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmVyaWZ5IEVtYWlsCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBlbWFpbCB2ACMGcGFnZQoAGAgtPkJhY2sAIAljcml0aWNhbCB0b2tlbgoAFQctPgBFClQAFAUAKBdhY2NvdW50AFMLLVVzZXI6AIEXBgB1DCB3aXRoIENTUkYAZAcAgScRU3VibWl0IE9UUACBIgsrAIElCQCBbwcAgVUFCm5vdGUgb3ZlciAAFgphbGlkYXRlIGNvb2tpZSBhbmQAgUUQRGF0YWJhc2UAgh4GcmVjb3JkAC4dT1RQACoUVXAAZAUAOgcAgisJLQCBQAxjY2VzcwCCBhJQcm9maWxlAIMOBg&s=modern-blue
-" style="width:800px;"/>
+<p align="center">
+<img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmVyaWZ5IEVtYWlsCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBlbWFpbCB2ACMGcGFnZQoAGAgtPkJhY2sAIAljcml0aWNhbCB0b2tlbgoAFQctPgBFClQAFAUAKBdhY2NvdW50AFMLLVVzZXI6AIEXBgB1DCB3aXRoIENTUkYAZAcAgScRU3VibWl0IE9UUACBIgsrAIElCQCBbwcAgVUFCm5vdGUgb3ZlciAAFgphbGlkYXRlIGNvb2tpZSBhbmQAgUUQRGF0YWJhc2UAgh4GcmVjb3JkAC4dT1RQACoUVXAAZAUAOgcAgisJLQCBQAxjY2VzcwCCBhJQcm9maWxlAIMOBg&s=modern-blue" style="width:800px;"/>
+</p>
 
 ### Forget Password
-<img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRm9yZ2V0IFBhc3N3b3JkCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBmACAGcAAfByBwYWdlCgAbCC0-LVVzZXI6AEQIABgOAD8RU3VibWl0IGVtYWlsADISRW1haWwgdmVyaWZpY2F0aW9uADAXVgAXDGNvZACBBAwrQmFjawAcCnkAZgcADwctPitEYXRhYmFzZQCBWAZhY2NvdW50IHJlY29yZAoAFQgtPi0APwlSABUGbm90ZSBvdmVyIABYCmFsaWRhdGUAgSYOAIEMBQBnCQBlClVwACcFAGMHAIEICS0AghMMY2Nlc3Mgd2l0aCBjb29raQCBRBZHZXQgY3JpdGljYWwgdG9rZW4AOhVUABUFAIMaEQCDaAggdQCBCwZwYWdlAG0GAEUGAIN1EU5ldwCDdQoAHgsAgmEUAIFeBwCEJggAghkdAIErDwCCGREAPAkAghEbAIR4EgARCA&s=modern-blue" style="width:800px;"/>
+<p align="center">
+<img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRm9yZ2V0IFBhc3N3b3JkCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBmACAGcAAfByBwYWdlCgAbCC0LVVzZXI6AEQIABgOAD8RU3VibWl0IGVtYWlsADISRW1haWwgdmVyaWZpY2F0aW9uADAXVgAXDGNvZACBBAwrQmFjawAcCnkAZgcADwctPitEYXRhYmFzZQCBWAZhY2NvdW50IHJlY29yZAoAFQgtPi0APwlSABUGbm90ZSBvdmVyIABYCmFsaWRhdGUAgSYOAIEMBQBnCQBlClVwACcFAGMHAIEICS0AghMMY2Nlc3Mgd2l0aCBjb29raQCBRBZHZXQgY3JpdGljYWwgdG9rZW4AOhVUABUFAIMaEQCDaAggdQCBCwZwYWdlAG0GAEUGAIN1EU5ldwCDdQoAHgsAgmEUAIFeBwCEJggAghkdAIErDwCCGREAPAkAghEbAIR4EgARCA&s=modern-blue" style="width:800px;"/>
+</p>
 
 ## File Architecture
 ```
