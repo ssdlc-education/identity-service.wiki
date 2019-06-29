@@ -5,7 +5,7 @@
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDoAGQhhABoHABEIIC0-ICtCYWNrABEUbm90ZSBvdmVyIAAZCUdlbmVyAD4LIElECgA4ByAtPiBEYXRhYmFzZTogSW5zZXJ0IHJlY29yZAAbCC0-LQCBCApTdWNjZXNzAFIUU2VuZCBlbWFpbCB3aXRoIE9UUACBKQktPi1Vc2VyADcJIHBhZ2UAIQZjb29raWUK&s=modern-blue" alt="diagramCreateAccount" style="width:800px;"/>
 </p>
 
-- The HTML template `register.html` wraps up the user's information as a JSON, and send it through HTML form submission to the frontend Go handler.
+- The HTML template `register.html` wraps the user's information as a JSON, and send it through HTML form submission to the frontend Go handler.
 - The handler function `registerHandler` at frontend parses the form as payload through an HTTP request, which will be the parameter input of the `accountsPost` at Java backend.
 - The function to handle this is `accountsPost` method in AccountsApiServiceImpl Class. In the handler, it would first create an Account object and store the data to the database. 
 - This function would call the session service to do the login and create a token for the frontend to set a cookie. 
