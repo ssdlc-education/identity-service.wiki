@@ -5,8 +5,8 @@
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDoAGQhhABoHABEIIC0-ICtCYWNrABEUbm90ZSBvdmVyIAAZCUdlbmVyAD4LIElECgA4ByAtPiBEYXRhYmFzZTogSW5zZXJ0IHJlY29yZAAbCC0-LQCBCApTdWNjZXNzAFIUU2VuZCBlbWFpbCB3aXRoIE9UUACBKQktPi1Vc2VyADcJIHBhZ2UAIQZjb29raWUK&s=modern-blue" alt="diagramCreateAccount" style="width:800px;"/>
 </p>
 
-- Wrap up the user's information as a JSON, and sent it through HTML form submission to the frontend go handler
-- GO handler parses it as payload through an HTTP request, and call the API of Java backend.
+- The HTML template `register.html` wraps up the user's information as a JSON, and send it through HTML form submission to the frontend Go handler.
+- The handler function `registerHandler` at frontend parses the form as payload through an HTTP request, which will be the parameter input of the `accountsPost` at Java backend.
 - The function to handle this is `accountsPost` method in AccountsApiServiceImpl Class. In the handler, it would first create an Account object and store the data to the database. 
 - This function would call the session service to do the login and create a token for the frontend to set a cookie. 
 - The backend would generate a token on the Token Service class. Then, the backend would attach it to the header respond to the frontend.
@@ -50,7 +50,7 @@
 
 ### Forget Password
 <p align="center">
-<img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRm9yZ2V0IFBhc3N3b3JkCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBmACAGcAAfByBwYWdlCgAbCC0LVVzZXI6AEQIABgOAD8RU3VibWl0IGVtYWlsADISRW1haWwgdmVyaWZpY2F0aW9uADAXVgAXDGNvZACBBAwrQmFjawAcCnkAZgcADwctPitEYXRhYmFzZQCBWAZhY2NvdW50IHJlY29yZAoAFQgtPi0APwlSABUGbm90ZSBvdmVyIABYCmFsaWRhdGUAgSYOAIEMBQBnCQBlClVwACcFAGMHAIEICS0AghMMY2Nlc3Mgd2l0aCBjb29raQCBRBZHZXQgY3JpdGljYWwgdG9rZW4AOhVUABUFAIMaEQCDaAggdQCBCwZwYWdlAG0GAEUGAIN1EU5ldwCDdQoAHgsAgmEUAIFeBwCEJggAghkdAIErDwCCGREAPAkAghEbAIR4EgARCA&s=modern-blue" style="width:800px;"/>
+<img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRm9yZ2V0IFBhc3N3b3JkCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBmACAGcAAfByBwYWdlCgAbCC0-LVVzZXI6AEQIABgOAD8RU3VibWl0IGVtYWlsADISRW1haWwgdmVyaWZpY2F0aW9uADAXVgAXDGNvZACBBAwrQmFjawAcCnkAZgcADwctPitEYXRhYmFzZQCBWAZhY2NvdW50IHJlY29yZAoAFQgtPi0APwlSABUGbm90ZSBvdmVyIABYCmFsaWRhdGUAgSYOAIEMBQBnCQBlClVwACcFAGMHAIEICS0AghMMY2Nlc3Mgd2l0aCBjb29raQCBRBZHZXQgY3JpdGljYWwgdG9rZW4AOhVUABUFAIMaEQCDaAggdQCBCwZwYWdlAG0GAEUGAIN1EU5ldwCDdQoAHgsAgmEUAIFeBwCEJggAghkdAIErDwCCGREAPAkAghEbAIR4EgARCA&s=modern-blue" style="width:800px;"/>
 </p>
 
 ## File Architecture
@@ -193,6 +193,5 @@ Those classes generate objects to implement the openapi and create a new service
 #### Impl
 The class in this folder contains the implementation of methods to handle the request in the API definition. Such as the class AccountsApiServiceImpl implements the API of getting the accounting method, which handles the request of getting information by the account id. The logic in each method is defined by ourselves. We could call the relevant service defined before to implement the logic.  
 
-### target folder
+### Target Folder
 The target folder contains the files which were generated after compilation. So there is no need to care about those files.
-### 
