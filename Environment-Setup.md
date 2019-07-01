@@ -27,7 +27,7 @@ Instructions for various platforms are documented at the [Golang Official Websit
 ### Install JDK
 The default java download source in Java official website is JDK 12, which may have some compatibility issues. You need to install JDK 8 and switch the JDK version to JDK 8 to build the project.
 
-Download and install [JDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). Run
+Download and install [JDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 
 Note that you may need to register for an Oracle account to download the older version of JDK.
 
