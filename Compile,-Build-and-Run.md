@@ -28,7 +28,7 @@ The generated files will be store at the `target/` directory. Optionally, feel f
 mvn jetty:run
 ``` 
 
-To simply, you can run in one command:
+For simplicity, you can run in one command:
 
 ```Shell
 mvn clean package jetty:run
