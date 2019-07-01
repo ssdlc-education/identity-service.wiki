@@ -52,7 +52,7 @@ If JDK 1.8 exists, you could continue to configure the default JDK.
 Add `JAVA_HOME` to bash profile.
 
 ```Shell
-echo 'export JAVA_HOME=/usr/libexec/java_home -v 1.8' >> ~/.bash_profile
+echo 'export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)' >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
