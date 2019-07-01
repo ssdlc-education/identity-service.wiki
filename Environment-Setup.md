@@ -14,7 +14,7 @@ If you dont have Homebrew, install it by running the following command.
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Remember to check whether `$PATH`is correctly set. 
+Remember to check whether `$PATH` is correctly set. 
 
 Run the following command to check if Golang package has been successfully installed.
 
@@ -66,7 +66,7 @@ brew install maven
 brew install openapi-generator
 ```
 
-We use OpenAPI as the interface to set up the communication standard between the frontend and backend. To get a taste about how it works, see this [tutorial](https://app.swaggerhub.com/help/tutorials/openapi-3-tutorial) bout OpenAPI 3.0.
+We use OpenAPI as the interface to set up the communication standard between the frontend and backend. To get a taste about how it works, see this [tutorial](https://app.swaggerhub.com/help/tutorials/openapi-3-tutorial) about OpenAPI 3.0.
 
 ### Install SQLite
 ```Shell
