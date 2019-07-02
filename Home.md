@@ -2,7 +2,7 @@ Welcome to the wiki page of the **Identity Management** Project!
 This page gives an overview and instruction of building the project. 
 
 ### Overview
-* [Project Sketch](https://github.com/verizon-media-2019-ais3/identity-backend/wiki/Project-Architecture-and-Data-Flow)
+* [Project Sketch](https://github.com/verizon-media-2019-ais3/identity-backend/wiki/Project-Sketch)
 * [File Hierarchy](https://github.com/verizon-media-2019-ais3/identity-backend/wiki/File-Hierarchy)
 * [Data Flow](https://github.com/verizon-media-2019-ais3/identity-backend/wiki/Data-Flow)
 
