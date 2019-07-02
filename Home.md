@@ -9,4 +9,4 @@ This page gives an overview and instruction of building the project.
 * [Compile, Build and Run](https://github.com/verizon-media-2019-ais3/identity-backend/wiki/Compile,-Build-and-Run)
 
 
-If you have any questions, feel free to throw an issue at [Here](https://github.com/verizon-media-2019-ais3/identity-backend/issues).
+If you have any questions, feel free to throw an issue [here](https://github.com/verizon-media-2019-ais3/identity-backend/issues).
