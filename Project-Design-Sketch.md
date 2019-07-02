@@ -1,4 +1,4 @@
-### Design Sketch
+### Project Design Sketch
 We split the identity management service into four parts:  
 * **User**: the HTML page that is directly viewed by and interacts with user.   
 * **Frontend**: a frontend server is written in Go that is in charge of rendering the HTML pages to user, parse data sent from user, and pass the data to the backend server.   
