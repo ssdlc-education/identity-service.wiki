@@ -1,4 +1,4 @@
-Welcome to the wiki page!   
+Welcome to the wiki page of the **Identity Management** Project!   
 This page gives an overview and instruction of building the project. 
 
 ### Before you start
