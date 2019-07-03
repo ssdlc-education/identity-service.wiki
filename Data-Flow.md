@@ -3,44 +3,39 @@
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgQ3JlYXRlIEFjY291bnQKClVzZXItPitGcm9udGVuZDogU3RlcCAxACAIYQAhBwAYCCAtPiArQmFja2VuZDoAJgUyABsQbm90ZSBvdmVyIAAgCABOBjMgR2VuZXIASwsgSUQKAEUHIC0-IERhdGFiYXNlAFIGNCBJbnNlcnQgcmVjb3JkACEILT4tAIEdDzUgU3VjY2VzcwBnEwCBSAU2IFNlbmQgZW1haWwgd2l0aCBPVFAAgUkJLT4tVXNlcgCBcgc3AEUIIHBhZ2UAKAZjb29raWUK&s=modern-blue" style="width:500px;"/>
 </p>
 
-1. The HTML template `register.html` wraps the user's information in JSON format, and sends it through form submission to the frontend handler.
-2. The handler function `registerHandler` at frontend parses the form as payload   and sends an HTTP request carrying the payload to the backend server.
-3. The function to handle this is `accountsPost` method in `AccountsApiServiceImpl` Class. 
-4. The function would create a new `newAnonymousSession` for the newly created user.
-5. This function would call the `SessionService` to do the login and create a token for the frontend to set a cookie. 
-6. To store the user information to the database, it would parse the `openApi` object to the `account` object so that the information could be stored in the database. 
-7. The backend would generate a token on the `TokenService` class. Then, the backend would set it on the response header so that the token could be sent back to the frontend.
+1. The template `register.html` wraps the user's information in JSON format, and sends it as form submission to the frontend server.
+2. The from submission triggers `registerHandler` at frontend, which parses the form data as payload, and sends an HTTP request carrying the payload to the backend server.
+3. The HTTP request triggers the backend method `accountsPost` of `AccountsApiServiceImpl` class. The method creates a new `newAnonymousSession` for the newly created user.
+4. The method calls low-level methods to insert the record into DB.
+5. Once the record is successfully inserted, the `accountsPost` method sends a success message to the frontend.
+6. In the meanwhile, the backend sends an one time password(OTP) to the email address which is used during registration.
+7. Once the OTP has been verified, the backend initiate a cookie, which will be sent with HTTP header `Set-Cookie` to the frontend.
 
 ### Login
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgTG9naW4KClVzZXItPitGcm9udGVuZDogU3RlcDEAFwcADgggLT4gK0JhY2tlbmQ6U3RlcDIgQ3JlYXRlIHNlc3Npb24KABYHIC0-IERhdGFiYXNlACQFMyBHZXQgdXNlciByZWNvcmQKbm90ZSBvdmVyIABFDDQgVmVyaWZ5IHBhc3N3b3JkCmFsdCBJcyBhY3RpdmUAWAgtPi0AgSEJU3RlcDUgU3VjY2VzcyB3aXRoIGNvb2tpZQCBLgktPi1Vc2VyAIEtBTYgUHJvZmlsZSBwYWdlACINZWxzZSBOb3QgaGF2aW5nIHZlcmlmaWVkIGVtYWlsAHEKAIIaCkhlcmUncwBoBywgYnV0IG5lACkIADoGeQB7CwCBAAUgRQATCmljYXRpb24AgQYFCmVuZAo&s=modern-blue" style="width:500px;"/>
 </p>
 
-1. A user inputs the `username` and `password` and sends it to the backend.
-2. The Java backend would create a session by calling the `SessionApiServiceImpl` class and create a session by using `SessionService`, and `SessionService` interface is implemented by `SessionServiceImpl`.
-3. The backend would retrieve data from the database and verify the password.
-4. If verified successfully, backend service would return a token to the frontend. 
-5. By using the cookie to access, it would have access to the backend database and retrieve the user's private information and edit some information. 
-6. The go handler would use the information to render the web template.
-- The service would return a cookie if the login was successful and the frontend handler would direct to the `privateProfile` page. If not login successfully, the frontend would display an error message, also the Java backend service would record the trial times to prevent password trial abuse. 
-- Java Backend Implements password abuse detection by storing the trial times in the database. If the trial time exceeds a certain number, it would freeze the account. 
+1. The template `login.html` allows user to input the `username` and `password`, which will be sent through form submission to frontend and triggers the `loginHandler` of the frontend.
+2. The backend server would create a session by calling the `NewSessionWithPassword` method from `SessionApiServiceImpl` class.
+3. The backend server retrieves data from the database and verify the password.
+4. Once password is verified, backend server would create a session as well as initiate cookie for the user.
+5. The cookie will be returned to the frontend via `Set-Cookie` header in the HTTP request.
+6. The frontend stores the cookie in browser cache in case next time of usage. With the user record sent from the backend, the frontend renders the private page and displays it to the user.
 
 ### View Private Profile:
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmlldyBQcm9maWxlIFBhZ2UKClVzZXItPitGcm9udGVuZDogU3RlcCAxIEdldCBwACMHcGFnZSAKABsIIC0-ICtCYWNrACUKMgAjDApub3RlIG92ZXIgAB4IAE8FMyBDaGVjayBjb29raWUKADsHIC0-IERhdGFiYXNlACIGNAB3BXJlY29yZAAeCC0-LQCBGQkAgRwFNQCBPwgAgQ4JLT4tVXNlcgBmBjYAFgk&s=modern-blue" style="width:500px;"/>
 </p>
 
-Only after login, could private profile be exposed to the user, simply using cookie is enough, since the user could not change critical information in this page
+1. User accesses the private profile URL in the browser, which sends a request to trigger the `privateHandler` at frontend. If a user has not been logged in, the frontend server will redirect the user to the login page.
+2. Go handler would append cookie and send an HTTP request to the backend server with this cookie as HTTP header `Cookie`. 
+3. Backend server creates a `SessionService` to validate the cookie and decodethe username from its `subject` field via `JWT` standard.
+4. Once the cookie is validated and not expired, the backend makes some low-level calls to retrieve the private info from DB and return.
+5. The backend wraps up the information via predefined `OpenAPI` standard and return the `Account` object in JSON form to the frontend. 
+6. Frontend server renders the template `profile.html` with the info received from the backend and displays the private profile page to user.
 
-1. Users access the private profile URL on the browser and frontend go handler would process it. 
-2. Go handler would append local cookie and send an HTTP request to Java backend with this cookie. 
-3. Backend Java would create a `SessionService` to validate the cookie and linked the cookie to a certain account.
-4. The account object would get the record in the database and return the required personal profile information.
-5. The OpenAPI would wrap up the information and return to the frontend. 
-6. Frontend go handler would render the template with the information received from the backend. 
-
-
-### Edit Profile
+### Edit Profile:
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRWRpdCBQcm9maWxlCgpVc2VyLT4rRnJvbnRlbmQ6IFN0ZXAgMSBHZXQgZWRpdCBwACQGIHBhZ2UKAB8ILT4rQmFjawAnCjIALAVhY2NvdW50CgAVBy0-LQBJDzMgQQAcBwBACgBBCAB0BTQAdAVzdGFuZGFyZCB0b2tlbgBFCgCBHQkAgSAFNSBUABoFAIELCi1Vc2VyAIE8BzYAgWMGAIEzDCB3aXRoIENTUkYAUgcAgWcWNyBTdWJtaQCBegYAgV8UAIIeBTgAUw0Kbm90ZSBvdmVyIACCCw45IFZhbGlkYXRlIGNvb2tpZSBhbmQAeAwAgiMJRGF0YWJhc2UAggMGMTAgVXAAMgUAWggAgkITAIMmBjEgU3VjY2VzcwCBcxcxMgCDZwgAgz8G&s=modern-blue" style="width:500px;"/>
 </p>
@@ -60,7 +55,7 @@ Edit profile would change some critical information, so simply use cookie to do 
 11. Return the success response.
 12. Render user profile again to show the changed data. 
 
-### Update Password
+### Update Password:
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVXBkYXRlIHBhc3N3b3JkCgpVc2VyLT4rRnJvbnRlbmQ6U3RlcCAxIEdldCB1AB4OIHBhZ2UKACEILT5CYWNrACkJMgAtBWNyaXRpY2FsIHRva2VuCgAbBy0-AFAOMyBUABoFAEEKLVVzZXI6IAB3BTQgUGFzAGsHAHkJZ2Ugd2l0aCBDU1JGAFYHAIEpEAA4BjUgU3VibWkAgTUIAIEkCysAgSgIAGEGNgCCAwhhY2NvdW50Cm5vdGUgb3ZlciAAGw43IFZhbGkAgjEFY29va2llIGFuZACBURBEYXRhYmFzZQCCOQY4AIJXECBoYXNoAIIFCi0AgmAOOSBTdWNjZXNzAIF7FzEwIFByb2ZpbACCBAYK&s=modern-blue" style="width:500px;"/>
 </p>
@@ -76,7 +71,7 @@ Edit profile would change some critical information, so simply use cookie to do 
 9. If changed successfully, it would return a successful response.
 10. Frontend would redirect to the private profile page again.
 
-### Verify Email
+### Verify Email:
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmVyaWZ5IEVtYWlsCgpVc2VyLT4rRnJvbnRlbmQ6IEdldCBlbWFpbCB2ACMGcGFnZQoAGAgtPkJhY2sAIAljcml0aWNhbCB0b2tlbgoAFQctPgBFClQAFAUAKBdhY2NvdW50AFMLLVVzZXI6AIEXBgB1DCB3aXRoIENTUkYAZAcAgScRU3VibWl0IE9UUACBIgsrAIElCQCBbwcAgVUFCm5vdGUgb3ZlciAAFgphbGlkYXRlIGNvb2tpZSBhbmQAgUUQRGF0YWJhc2UAgh4GcmVjb3JkAC4dT1RQACoUVXAAZAUAOgcAgisJLQCBQAxjY2VzcwCCBhJQcm9maWxlAIMOBg&s=modern-blue" style="width:500px;"/>
 </p>
@@ -94,13 +89,9 @@ Edit profile would change some critical information, so simply use cookie to do 
 11. If updated successfully, return a successful result. 
 12. Return to the personal profile page again. 
 
- 
-
 ### Forget Password
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmVyaWZ5IEVtYWlsCgpVc2VyLT4rRnJvbnRlbmQ6IFN0ZXAgMSBHZXQgZW1haWwgdgAqBnBhZ2UKAB8ILT5CYWNrACYKMgArBWNyaXRpY2FsIHRva2VuCgAcBy0-AE4PMyBUABsFADUYNAB4BWFjY291bnQAaAstVXNlcgCBGgc1AIE6BgCBEQwgd2l0aCBDU1JGAHkHAIFFFjYgU3VibWl0IE9UUACBRQsrAIFJCACBewU3AIIeCACBfgUKbm90ZSBvdmVyIAAZDTggVmFsaWRhdGUgY29va2llIGFuZACBbRBEYXRhYmFzZQBTBjkAglQFcmVjb3JkAD8YMTAATgpPVFAAMxgxMSBVcAB4BQBIBwCCZwktAINFCQCDRwYyIFN1Y2Nlc3MAgjYXMTMgUHJvZmlsZQCDYAY&s=modern-blue" style="width:500px;"/>
 </p>
 
 - If the user forgets the password, we would send an email to verify the user's identity and allow the user to reset his password.
-
-
