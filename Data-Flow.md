@@ -28,11 +28,11 @@
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVmlldyBQcm9maWxlIFBhZ2UKClVzZXItPitGcm9udGVuZDogU3RlcCAxIEdldCBwACMHcGFnZSAKABsIIC0-ICtCYWNrACUKMgAjDApub3RlIG92ZXIgAB4IAE8FMyBDaGVjayBjb29raWUKADsHIC0-IERhdGFiYXNlACIGNAB3BXJlY29yZAAeCC0-LQCBGQkAgRwFNQCBPwgAgQ4JLT4tVXNlcgBmBjYAFgk&s=modern-blue" style="width:500px;"/>
 </p>
 
-1. User accesses the private profile URL in the browser, which sends a request to trigger the `privateHandler` at frontend. If a user has not been logged in, the frontend server will redirect the user to the login page.
-2. Go handler would append cookie and send an HTTP request to the backend server with this cookie as HTTP header `Cookie`. 
-3. Backend server creates a `SessionService` to validate the cookie and decodethe username from its `subject` field via `JWT` standard.
-4. Once the cookie is validated and not expired, the backend makes some low-level calls to retrieve the private info from DB and return.
-5. The backend wraps up the information via predefined `OpenAPI` standard and return the `Account` object in JSON form to the frontend. 
+1. User accesses the private profile, and browser sends a request to trigger the `privateHandler` at frontend. If a user has not been logged in, the frontend server will redirect the user to `login.html`.
+2. The frontend sends an HTTP request to the backend server with cookie credential being encoded in header named `Cookie`. 
+3. Backend server creates a `SessionService`, which validates the cookie and decodes the username from the `subject` field in cookie.
+4. Once the cookie is validated, the backend initiates low-level calls to retrieve the private data of the user from DB.
+5. The backend wraps up the retrieved info via predefined `OpenAPI` standard, which is returned as an `Account` object in JSON form to the frontend. 
 6. Frontend server renders the template `profile.html` with the info received from the backend and displays the private profile page to user.
 
 ### Edit Profile:
@@ -40,36 +40,34 @@
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgRWRpdCBQcm9maWxlCgpVc2VyLT4rRnJvbnRlbmQ6IFN0ZXAgMSBHZXQgZWRpdCBwACQGIHBhZ2UKAB8ILT4rQmFjawAnCjIALAVhY2NvdW50CgAVBy0-LQBJDzMgQQAcBwBACgBBCAB0BTQAdAVzdGFuZGFyZCB0b2tlbgBFCgCBHQkAgSAFNSBUABoFAIELCi1Vc2VyAIE8BzYAgWMGAIEzDCB3aXRoIENTUkYAUgcAgWcWNyBTdWJtaQCBegYAgV8UAIIeBTgAUw0Kbm90ZSBvdmVyIACCCw45IFZhbGlkYXRlIGNvb2tpZSBhbmQAeAwAgiMJRGF0YWJhc2UAggMGMTAgVXAAMgUAWggAgkITAIMmBjEgU3VjY2VzcwCBcxcxMgCDZwgAgz8G&s=modern-blue" style="width:500px;"/>
 </p>
 
-Edit profile would change some critical information, so simply use cookie to do the identification is not enough. The graph illustrates the process of identification and operation. 
-
-1. Preload the current information with cookie stored in the browser.
-2. Frontend go program would send a request to get the account.
-3. Java backend returns the account information and frontend would render current information page with returned information. 
-4. Frontend go handler would send a request to get the token to prevent CSRF attack. 
-5. Backend `TokenApiService` would generate a token.
-6. Edit critical information in the client. 
-7. The client would submit the information from the browser. 
-8. The frontend handler would submit the edited information to the Java backend.
-9. Java backend would validate the cookie and token.
-10. If token and cookie are validated, Java backend could make modifications on the database so the information is changed successfully.
-11. Return the success response.
-12. Render user profile again to show the changed data. 
+1. User clicks the `edit` button in `profile.html`, which triggers the `editHandler` in frontend server.
+2. The frontend sends a request to get the user account for field pre-filling. Cookie credential is carried to the private field.
+3. Backend returns the account info to the frontend, which pre-fills the fields to be edited in `edit.html`.
+4. The frontend sends a request to get a CSRF token from the backend. 
+5. Backend `TokenApiService` would generate a CSRF token and returns to the frontend.
+6. Frontend inserts the new CSRF token as a hidden field in HTML template.
+7. The user submits the info needed to be changed and click `save`. 
+8. Frontend parses the edited information to the backend, with cookie carried in the request header and CSRF token carried as url query.
+9. Backend validates both cookie and token. 
+10. Once token and cookie are validated, backend makes modifications in the database to update the user info.
+11. Once update operation in DB is finished, the backend returns the `Account` info with success response to the frontend.
+12. The frontend renders the user's private profile again, but with the updated user info. 
 
 ### Update Password:
 <p align="center">
 <img src="http://www.websequencediagrams.com/cgi-bin/cdraw?lz=dGl0bGUgVXBkYXRlIHBhc3N3b3JkCgpVc2VyLT4rRnJvbnRlbmQ6U3RlcCAxIEdldCB1AB4OIHBhZ2UKACEILT5CYWNrACkJMgAtBWNyaXRpY2FsIHRva2VuCgAbBy0-AFAOMyBUABoFAEEKLVVzZXI6IAB3BTQgUGFzAGsHAHkJZ2Ugd2l0aCBDU1JGAFYHAIEpEAA4BjUgU3VibWkAgTUIAIEkCysAgSgIAGEGNgCCAwhhY2NvdW50Cm5vdGUgb3ZlciAAGw43IFZhbGkAgjEFY29va2llIGFuZACBURBEYXRhYmFzZQCCOQY4AIJXECBoYXNoAIIFCi0AgmAOOSBTdWNjZXNzAIF7FzEwIFByb2ZpbACCBAYK&s=modern-blue" style="width:500px;"/>
 </p>
 
-1. When client wants to change the password, first access the change password page, he needs to input the current password, new password and confirm password. 
-2. Get the critical token from the backend. 
-3. Java backend would return a critical token. 
-4. The client could change the password with the critical token to prevent CSRF attack. 
-5. Client submits the changed information. 
-6. The frontend handler would submit the information to the Java backend. 
-7. Java backend would check the cookie and the token to confirm that operation was submitted by the user. 
-8. Change the password in the database. 
-9. If changed successfully, it would return a successful response.
-10. Frontend would redirect to the private profile page again.
+1. User clicks `Update Password` button in `profile.html`, which triggers the `passwordUpadteHandler` in frontend server.
+2. The frontend sends a request to get a CSRF token from the backend. 
+3. Backend `TokenApiService` would generate a CSRF token and returns to the frontend. The token is marked as `CRITICAL` and only has 5 minutes life cycle.
+4. Frontend inserts the new CSRF token as a hidden field in HTML template.
+5. The user submits the new password and click `save`. 
+6. Frontend parses the new password to the backend, with cookie carried in the request header and CSRF token carried as url query.
+7. Backend validates both cookie and token. 
+8. Once token and cookie are validated, backend first hashes the password with a random salt, and they makes update in the database.
+9. Once update operation in DB is finished, the backend returns the `Account` info with success response to the frontend.
+10. The frontend renders the user's private profile again, but with the updated user info. 
 
 ### Verify Email:
 <p align="center">
