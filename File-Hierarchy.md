@@ -1,4 +1,4 @@
-### File Architecture
+### Tree Architecture
 
 ```
 ├── README.md
