@@ -47,7 +47,6 @@
     │   │   │               │   └── sql
     │   │   │               │       ├── AccountMapper.java
     │   │   │               │       ├── AccountModel.java
-    │   │   │               │       ├── SqlAccount.java
     │   │   │               │       ├── SqlAccountCreate.java
     │   │   │               │       ├── SqlAccountService.java
     │   │   │               │       ├── SqlAccountUpdate.java
@@ -94,51 +93,53 @@
                         └── services
                             └── storage
                                 └── sql
-                                    └── SqlAccountTest.java
-
 ```
 
 ## Detailed Service Implementation
-#### api.yml
-This file is the OpenAPI definition for all the API needed, and all the API implementation should strictly follow the definition in this file. 
+#### api.yaml
+This file is the OpenAPI document that defines or describes all the APIs needed, and can be used by code generation tools to generate server/client side API. All the API implementation strictly follows the definition in this file. 
 #### pom.xml
-pom.xml is the file that tells maven the dependency related to the project. When you need to install some packages or require some specific version of a package, you could write dependencies in the pom file. It also told maven how to build the project and provide some configuration. 
+A Project Object Model or POM is the fundamental unit of work in Maven. It is an XML file that contains information about the project and configuration details used by Maven to build the project. It contains default values for most projects. Examples for this is the build directory, which is `target`; the source directory, which is `src/main/java`; the test source directory, which is `src/test/java`; and so on. 
 
-### src folder 
-Source folder contains the information that we need to write our Java code, and implement different services. The following would explain how this function and the roles of a different layer of services. The main folder contains the main code, and the test code is used for the automatic test, we used JMockit to do the test automation. 
-Java folder holds all the java code.  
+### __src__
+This project tries to conform to the standard directory layout of a Maven project as much as possible, as shown in the following:
 
-Resources folder holds all API definition resources, the mapper from java object and functions to the SQL data source and database operations. And also some XML configuration files about database configuration and so on.
+Directory | Content
+--- | --- | ---
+`src/main/java`| Application/Library sources 
+`src/main/resources`| Application/Library resources
+`src/main/webapp`| Web application sources
+`src/test/java` | Test sources
+	
+#### `src/main/java/com/yahoo/identity` 
+The identity directory contains everything relative to the identity class, from instantiating, error handling to all the relevant services including account management, session maintanence, etc.
 
-The identity folder contains all the identity-related services such as create an account, how to deal with key and session, how to prevent unlimited trying for the password. Also, this contains the implementation of interact with the database. 
+#### `src/main/resources`
+This directory holds the MyBatis configurations and  mappers that maps java classes and functions to the DB tables and SQL operations. It also contains the openapi document.
 
-The identity class is the object which holds the user identity, which contains a variety of different service associated with this object, we could do the account operation by calling the account service, we could store the data to the database by calling the store service and we could maintain the session to the clients by using session service. 
+#### `src/main/webapp` 
+This directory contains the web.xml that entails servlet definitions. In our project we use Jersey Servlet container.
 
-Also, the other class `IdentityError` and `IdentityExcepion` is about the error handling class associated with the Identity class. 
+#### `identity/services/account`
+Contains only interfaces here since all the class definitions contains SQL operations and thus are put under `identity/services/storage/sql`.
+#### `identity/services/challenge`
+Contains services that are used for setting up challenges when you want to change sensitive information such as your email address or password.
+#### `identity/services/credential`
+Contains the credential class that represents a login cookie that contains a JWT token. It helps maintain session status. Credential services include creating JWT token as well as validating one. 
+#### `identity/services/key`
+Contains secret key related services. A key service is called by a credential service. It reads a secret key from the server's file system for HMAC to generate JWT tokens.
+#### `identity/services/session`
+Contains session services that manage user sessions. A session needs either a credential or a username/password combination to maintain the login status. Session service also handles cookie(Credential) generation upon registration as well as operations allowed upon login.
+#### `identity/services/storage`
+Contains storage services which connects Java runtime with the database. The classes under `storage/sql` define account related interactions with the database and map them to the SQLite queries via MyBatis as the ORM layer. Mappings are specified in `src/main/resource/account-mapper.xml`.
+In addition, password abuse detection is implemented in the storage service. Once incorrect password trials exceeds 5 the account would be blocked. The user will be notified by the session service with an error message.
 
-#### Account 
-The account service is defined as an interface here since the account information should not be exposed directly to the upper-level service, so the account service implementation is laid on the storage layer which directly connects to the database to ensure the security.
-#### Challenge
-The `Challenge` Class is used for password challenge when you want to change some critical information such as your email address and your password. This is to ensure the safety of some critical information. 
-#### Credential
-The credential service is used to do things to generate credentials to maintain the session status. It could generate a secret key by using the JWT package. The credential method also holds the valid period for a certain credential object. The credential service could also validate this credential is valid or not.
-#### Key
-The key service is called by credential service; it would store and read the key from the server's file system. When having a new key, it would store the key locally as a key file. The key service is mainly about dealing with the key file. 
-#### Session
-The `SessionService`, the `CredentialService`, and the key service are coherent to each other; the session needs a credential to maintain the login status such as the start time, expire time and its token, and credential service to generate a secret key to encrypt essential information. The session object contains a user name, the password and the credential linked to this account. It also contains methods to get, set its value, and generate new credential information. 
-#### Storage
-The storage service is the connection between the Java runtime and the database system. We used MyBatis as ORM layer, which persists temporary data from memory to the SQLite database. The class in the SQL folder is translating the operation about the account to the database operation. And the account-mapper.xml file in the resource folder also did the mapping between the account object parameters and the account table in the database. 
-Also, password abuse detection is implemented in the storage service, if the password is wrong, we will record the maximum trial times in the database, and if the trial times is larger than 5, the account would be locked. And the session service would return an error message which told the client that the account was locked. 
-
-#### System 
-#### Token
-Token is needed to prevent CSRF detect when we are doing some critical operation, we need to call the token service to get the CSRF token. Then, both cookie and token is needed to change some important information such as password and user email. The `TokenAPIServiceImp` could handle the get token request and generate a get token service to generate a new token. 
-
-### org.openapitools.api folder
-#### Factories
-Those classes generate objects to implement the openapi and create a new service. 
-#### Impl
-The class in this folder contains the implementation of methods to handle the request in the API definition. Such as the class AccountsApiServiceImpl implements the API of getting the accounting method, which handles the request of getting information by the account id. The logic in each method is defined by ourselves. We could call the relevant service defined before to implement the logic.  
-
-### Target Folder
-The target folder contains the files which were generated after compilation. So there is no need to care about those files.
+#### `identity/services/system`
+The system service provides IO utilities such as reading file as stream.
+#### `identity/services/token`
+Contains the token class that represents CSRF tokens. 
+### `src/main/java/org/openapitools/api`
+#### `api/factories`
+Contains essential factory design pattern implentations for multiple classes.
+#### `api/impl`
+Contains the implementation of API handlers.
