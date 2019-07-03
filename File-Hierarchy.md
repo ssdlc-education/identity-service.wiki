@@ -96,12 +96,12 @@
 ```
 
 ## Detailed Service Implementation
-#### `api.yaml`
+### api.yaml
 This file is the OpenAPI document that defines or describes all the APIs needed, and can be used by code generation tools to generate server/client side API. All the API implementation strictly follows the definition in this file. 
-#### `pom.xml`
+### pom.xml
 A Project Object Model or POM is the fundamental unit of work in Maven. It is an XML file that contains information about the project and configuration details used by Maven to build the project. It contains default values for most projects. Examples for this is the build directory, which is `target`; the source directory, which is `src/main/java`; the test source directory, which is `src/test/java`; and so on. 
 
-### `src`
+### src
 This project tries to conform to the standard directory layout of a Maven project as much as possible, as shown in the following:
 
 Directory | Content
@@ -110,15 +110,15 @@ Directory | Content
 `src/main/resources`| Application/Library resources
 `src/main/webapp`| Web application sources
 `src/test/java` | Test sources
-	
-#### `src/main/java/com/yahoo/identity` 
-The identity directory contains everything relative to the identity class, from instantiating, error handling to all the relevant services including account management, session maintanence, etc.
 
-#### `src/main/resources`
+### `src/main/resources`
 This directory holds the MyBatis configurations and  mappers that maps java classes and functions to the DB tables and SQL operations. It also contains the openapi document.
 
-#### `src/main/webapp` 
+### `src/main/webapp` 
 This directory contains the web.xml that entails servlet definitions. In our project we use Jersey Servlet container.
+	
+### `src/main/java/com/yahoo/identity` 
+The identity directory contains everything relative to the identity class, from instantiating, error handling to all the relevant services including account management, session maintanence, etc.
 
 #### `identity/services/account`
 Contains only interfaces here since all the class definitions contains SQL operations and thus are put under `identity/services/storage/sql`.
