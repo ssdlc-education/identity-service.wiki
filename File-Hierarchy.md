@@ -105,7 +105,7 @@ A Project Object Model or POM is the fundamental unit of work in Maven. It is an
 This project tries to conform to the standard directory layout of a Maven project as much as possible, as shown in the following:
 
 Directory | Content
---- | --- | ---
+--- | ---
 `src/main/java`| Application/Library sources 
 `src/main/resources`| Application/Library resources
 `src/main/webapp`| Web application sources
