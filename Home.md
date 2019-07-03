@@ -1,5 +1,4 @@
 Welcome to the wiki page of the **Identity Management** Project!   
-This page gives an overview and instruction of building the project. 
 
 ### Overview
 * [Project Sketch](https://github.com/verizon-media-2019-ais3/identity-backend/wiki/Project-Sketch)
