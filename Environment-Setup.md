@@ -58,15 +58,11 @@ source ~/.bash_profile
 
 Run ```java -version``` again to check whether the default JDK has been setup correctly. 
 
-### Install Maven and OpenAPI
-Install the maven and OpenAPI by running the following command.
+### Install Maven
 
 ```Shell
 brew install maven
-brew install openapi-generator
 ```
-
-We use OpenAPI as the interface to set up the communication standard between the frontend and backend. To get a taste about how it works, see this [tutorial](https://app.swaggerhub.com/help/tutorials/openapi-3-tutorial) about OpenAPI 3.0.
 
 ### Install SQLite
 ```Shell
