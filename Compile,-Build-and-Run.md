@@ -7,6 +7,20 @@ git clone https://github.com/verizon-media-2019-ais3/identity-backend.git
 cd identity-backend
 ```
 
+### Create Database and KeyFile
+Before working on the main project, you need to run the following command to specify the database scheme:
+
+```Shell
+bash .script/buildDB.sh
+```
+
+Then use `openssl` to generate new RSA keypairs for later JWT signing:
+
+```Shell
+bash .script/initKey.sh
+```
+
+
 ### Compile and Build
 Clean the generated files created by the previous build.
 
