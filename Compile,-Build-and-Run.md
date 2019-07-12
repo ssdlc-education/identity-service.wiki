@@ -14,7 +14,7 @@ Before working on the main project, you need to run the following command to spe
 bash .script/buildDB.sh
 ```
 
-Then use `openssl` to generate new RSA keypairs for later JWT signing:
+Then use `openssl` to generate new RSA keypairs for later JWT signing by running:
 
 ```Shell
 bash .script/initKey.sh
