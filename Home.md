@@ -20,8 +20,8 @@ development mode. Please do not use such configuration in real production enviro
 * [Environment Setup](./Environment-Setup)
 
 # Overview
-* [Backend Design](./Backend-Design.md)
-* [Data Flow](./Data-Flow.md)
-* [Injected Vulnerabilities](./Fixing-Vulnerabilities.md)
+* [Backend Design](./Backend-Design)
+* [Data Flow](./Data-Flow)
+* [Injected Vulnerabilities](./Fixing-Vulnerabilities)
 
 If you have any questions, feel free to throw an issue [here](../../issues).
