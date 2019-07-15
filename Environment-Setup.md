@@ -64,8 +64,3 @@ Run ```java -version``` again to check whether the default JDK has been setup co
 brew install maven
 ```
 
-### Install SQLite
-```Shell
-brew install sqlite3
-```
-You may run `sqlite3 newname.db` to create a new database to play around. A brief SQLite tutorial can be found [Here](https://www.tutorialspoint.com/sqlite/).
