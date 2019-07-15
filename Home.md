@@ -3,6 +3,9 @@ Welcome to the wiki page of the **Identity Management System**!
 This service is designed for practicing secure coding.  
 It provides simple account management, and has intentionally been injected with several vulnerabilities.  
 Please do not use this system for production usage!  
+For the students attending AIS3, please try to build and trace the code before the class. We will use this service in the illustration. Please try to identify the vulnerabilities in the system.  
+Because the time limitation, we won't leave time for you to trace the code in the class.  
+If you have any questions, feel free to throw an issue [here](../../issues).
 
 # Architecture
 ![Architecture](./images/architecture.jpg)  
@@ -24,4 +27,3 @@ development mode. Please do not use such configuration in real production enviro
 * [Data Flow](./Data-Flow)
 * [Injected Vulnerabilities](./Fixing-Vulnerabilities)
 
-If you have any questions, feel free to throw an issue [here](../../issues).
