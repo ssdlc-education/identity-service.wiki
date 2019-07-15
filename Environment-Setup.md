@@ -1,6 +1,24 @@
 The following are the steps you need to follow to set up the environment and run the project.
 
-### Install Go
+# Install Dependencies
+## Git
+Please follow the steps [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) to install git.  
+Check if git command line is working.  
+```Shell
+git --version
+```
+
+## Docker
+Go to [Docker CE](https://docs.docker.com/install/) website.  
+Follow the steps to install docker for your operating system.  
+Notice that for Windows versions older than 10, you may need to install docker toolbox.  
+
+> These should be all the dependencies you need to install.  
+> The followings are optional but suggested dependencies.  
+
+## Golang
+We will build the golang code inside a docker, so it's not needed to install golang directly.  
+But if you want your IDE to have correct code-complete function, you may follow the steps below to install golang.   
 1. Download [Golang](https://golang.org/dl/) package from official release and install following the directions.
 2. As an alternative, Golang can be installed by command line instructions:
 
@@ -24,12 +42,14 @@ go env
 
 Instructions for various platforms are documented at the [Golang Official Website](https://golang.org/doc/install). 
 
-### Install JDK
-The default java download source in Java official website is JDK 12, which may have some compatibility issues. You need to install JDK 8 and switch the JDK version to JDK 8 to build the project.
-
-Download and install [JDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
-
-Note that you may need to register for an Oracle account to download the older version of JDK.
+## JDK
+The java code will be built inside a docker, so you don't need to install JDK directly.  
+But to enable code completion in your IDE, you may still need to install JDK.  
+It's suggested to use JDK 8. Newer versions may have compatibility issues.
+Download and install [JDK 8](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).      
+Note that you may need to register for an Oracle account to download the older version of JDK.  
+On Windows, you may need to manually update your `Path` environment variable.  
+See [here](https://www.javatpoint.com/how-to-set-path-in-java).  
 
 ### Check JDK Version
 
@@ -39,10 +59,11 @@ Run the following command to check your current Java version.
 java -version 
 ```
 
-If the output is `1.8.X_XXX`, the default JDK version is correct. Otherwise, you need to change default JDK to JDK 8. 
+If the output is `1.8.X_XXX`, the default JDK version is correct. Otherwise, you need to change default JDK to JDK 8.  
 
+On Windows, update your `Path` environment variable to use the directory of the correct JDK.  
+For Mac or Linux, follow the steps below:  
 List all the JDKs installed on your local machine.
-
 ```Shell
 /usr/libexec/java_home -V
 ```
@@ -56,11 +77,61 @@ echo 'export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)' >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
-Run ```java -version``` again to check whether the default JDK has been setup correctly. 
+Run ```java -version``` again to check whether the default JDK has been setup correctly.   
 
-### Install Maven
+## IntelliJ
+IntelliJ is an IDE for Java and other languages.  
+Download IntelliJ [here](https://www.jetbrains.com/idea/download/). Choose community edition.  
+After installing the IDE, you can download the [Golang plugin](https://plugins.jetbrains.com/plugin/9568-go) so that 
+it can understand Golang. (Please choose the correct one for your IDE version)     
+Open IntelliJ. Go to `Preferences`.  
+![InstalliJ Plugin](./images/intellij_plugin.png)  
+
+# Get the Code
 
 ```Shell
-brew install maven
+git clone https://github.com/verizon-media-2019-ais3/identity-service.git
+cd identity-backend
 ```
 
+It uses dockers to run the services.  
+Build the services.  
+```
+docker-compose build
+```
+If it fails with error message like 
+```
+INSTALL FAILED: Insufficient free disk space
+```
+, it may be because the docker overlay occupies the space.  
+Try to stop the services and prune the unused containers:
+```
+docker-compose down
+docker container prune
+```
+Run the services.
+```
+docker-compose up -d
+```
+Run the backend service:
+```
+docker-compose exec identity-backend mvn clean jetty:run
+```
+The server will listen on port 8080.  
+In another terminal, you can get the mysql shell of the backend database service.
+```
+docker-compose exec identity-db mysql -uidentity -pinsecure_password
+```
+In yet another terminal, you can build and run the frontend service:
+```
+docker-compose exec identity-frontend go run .
+```
+It will listen on port 5000, and connect to backend via `identity-backend:8080`  
+It's the same as running it with  
+```
+docker-compose exec identity-frontend go run . --port 5000 --backend identity-backend:8080
+```
+When you are done, stop the container.
+```
+docker-compose down
+```

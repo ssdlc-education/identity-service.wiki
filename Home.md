@@ -16,15 +16,12 @@ The last docker contains a MySQL instance.
 For simplicity, the backend server talks to Hashicorp vault using command line, and the Vault instance is run in 
 development mode. Please do not use such configuration in real production environment.       
 
-# Before you start
-* [Environment Setup](../Environment-Setup)
+# Getting Started
+* [Environment Setup](./Environment-Setup)
 
 # Overview
-* [Project Sketch](../Project-Sketch)
-* [File Hierarchy](../File-Hierarchy)
-* [Data Flow](../Data-Flow)
-
-# Hands on the project
-* [Compile, Build and Run](../Compile,-Build-and-Run)
+* [Backend Design](./Backend-Design.md)
+* [Data Flow](./Data-Flow.md)
+* [Injected Vulnerabilities](./Fixing-Vulnerabilities.md)
 
 If you have any questions, feel free to throw an issue [here](../../issues).
