@@ -1,4 +1,4 @@
-We provide a VM appliance whose environment has been set up, including necessary dependencies and IDEs.  
+We provide a VM appliance whose environment has been set up (exception: IntelliJ go plugin isn't installed), including necessary dependencies and IDEs.  
 To use it, please follow the steps listed below.
 
 1. Download and install VirtualBox from [here](https://www.virtualbox.org/wiki/Downloads).
