@@ -88,6 +88,8 @@ After installing the IDE, you can download the [Golang plugin](https://plugins.j
 it can understand Golang. (Please choose the correct one for your IDE version)     
 Open IntelliJ. Go to `Preferences`.  
 ![InstalliJ Plugin](./images/intellij_plugin.png)  
+You can use IntelliJ to open the projects. (Use "Open" instead of "Import") . 
+Please open the subdirectories instead of the repository of the root. E.g. "backend", "frontend".
 
 # Get the Code
 
