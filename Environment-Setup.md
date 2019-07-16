@@ -111,6 +111,11 @@ Try to stop the services and prune the unused containers:
 docker-compose down
 docker container prune
 ```
+If it fails with message like
+```
+ERROR: Couldn't connect to Docker daemon at http+docker://localhost - is it running?
+```
+See [here](https://techoverflow.net/2019/03/16/how-to-fix-error-couldnt-connect-to-docker-daemon-at-httpdocker-localhost-is-it-running/).
 # Run the Services
 ```
 docker-compose up -d
