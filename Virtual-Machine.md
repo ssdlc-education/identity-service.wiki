@@ -3,7 +3,7 @@ To use it, please follow the steps listed below.
 
 1. Download and install VirtualBox from [here](https://www.virtualbox.org/wiki/Downloads).
 1. Download and install Vagrant from [here](https://www.vagrantup.com/)
-1. Download [Vagrant file](https://github.com/verizon-media-2019-ais3/identity-service) and the [provisioning script](https://github.com/verizon-media-2019-ais3/identity-service) to a same directory.
+1. Download [Vagrant file](../vagrant/Vagrantfile) to a directory.
 1. Open a terminal, and go to that directory.
 1. Download and provision the VM
     ```
