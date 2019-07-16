@@ -7,3 +7,4 @@ To switch to the fixed version, please follow the steps below:
 - Rename `frontend/template.go.fixed` to `frontend/template.go`.
 - Rename `frontend/cookie.go.fixed` to `frontend/cookie.go.fixed`.
 
+*After switching the version, you need to delete the old accounts manually from database because different hash function will be used, and old accounts won't be able to login.*
