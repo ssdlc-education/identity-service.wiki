@@ -109,7 +109,7 @@ Try to stop the services and prune the unused containers:
 docker-compose down
 docker container prune
 ```
-Run the services.
+# Run the Services
 ```
 docker-compose up -d
 ```
