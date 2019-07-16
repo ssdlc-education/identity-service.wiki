@@ -1,9 +1,10 @@
 The following are the steps you need to follow to set up the environment and run the project.
 
-We also provide a VM appliance to lower the configuration overhead, and related details can be found [here](https://github.com/verizon-media-2019-ais3/identity-service/wiki/VM).
+We also provide a VM appliance to lower the configuration overhead, and related details can be found [here](./Virtual-Machine).
 
 # Install Dependencies
 ## Git
+We need git to clone the project. Alternatively, you can directly down the zip archive from the github repository.  
 Please follow the steps [here](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) to install git.  
 Check if git command line is working.  
 ```Shell
