@@ -24,5 +24,5 @@ For simplicity, the backend server talks to Hashicorp vault using the command li
 # Overview
 * [Backend Design](./Backend-Design)
 * [Data Flow](./Data-Flow)
-* [Injected Vulnerabilities](./Fixing-Vulnerabilities)
+* [Injected Vulnerabilities](./Injected-Vulnerabilities)
 
