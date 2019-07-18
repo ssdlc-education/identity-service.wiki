@@ -132,7 +132,7 @@ docker-compose exec identity-backend mvn clean jetty:run
 The server will listen on port 8080.  
 Optionally, in another terminal, you can get the mysql shell of the backend database service.
 ```
-docker-compose exec identity-db mysql -uidentity -pinsecure_password
+docker-compose exec identity-db mysql -uidentity -pinsecure_password --database=identity
 ```
 In yet another terminal, you can build and run the frontend service:
 ```
