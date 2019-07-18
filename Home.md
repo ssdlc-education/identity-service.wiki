@@ -1,11 +1,14 @@
-Welcome to the wiki page of the **Identity Management System**!   
+Welcome to the wiki page of the **Extremely Simple Identity Service**!   
 # Introduction
-This service is designed for practicing secure coding.  
-It provides simple account management, and has intentionally been injected with several vulnerabilities.  
-Please do not use this system for production usage!  
-For the students attending AIS3, please try to build and trace the code before the class. We will use this service in the illustration. Please try to identify the vulnerabilities in the system.  
-Because of the time limitation, we won't leave time for you to trace the code in the class.  
-If you have any questions, feel free to throw an issue [here](../issues).
+This service, Extremely Simple Identity Service (ESIS), is created for the Secure Software Development Lifecycle (SDLC) class to demonstrate how to build security in the Software Development Lifecycle. It provides a simple account management service. Vulnerabilities were injected into the code for the course. Please do not use this system for production usage!  
+Before the class (8/1/2019 9am-12pm), AIS3 students *MUST* complete the following exercise:  
+1. Build and trace the code  
+1. Identify and correct vulnerabilities in the code
+
+We will discuss some of these vulnerabilities during the class. However, due to the time constraint, there won’t be time to complete these prerequisites in the class. Please make sure that you complete them before the class. 
+
+If you have any questions, please raise your questions [here](../issues).
+
 
 # Architecture
 ![Architecture](./images/architecture.jpg)  
