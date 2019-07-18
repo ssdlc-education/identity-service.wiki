@@ -130,7 +130,7 @@ Run the backend service:
 docker-compose exec identity-backend mvn clean jetty:run
 ```
 The server will listen on port 8080.  
-In another terminal, you can get the mysql shell of the backend database service.
+Optionally, in another terminal, you can get the mysql shell of the backend database service.
 ```
 docker-compose exec identity-db mysql -uidentity -pinsecure_password
 ```
@@ -143,6 +143,7 @@ It's the same as running it with
 ```
 docker-compose exec identity-frontend go run . --port 5000 --backend identity-backend:8080
 ```
+Then you can use your browser to open http://localhost:5000, and you should see the page of the identity system.  
 When you are done, stop the container.
 ```
 docker-compose down
