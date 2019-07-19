@@ -25,7 +25,7 @@ Notice that for Windows versions older than 10, you may need to install docker t
 
 ## Golang
 We will build the golang code inside a docker, so it's not needed to install golang directly.  
-But if you want your IDE to have correct code-complete function, you may follow the steps below to install golang.   
+But if you want your IDE to have the correct code-complete function, you may follow the steps below to install golang.   
 1. Download [Golang](https://golang.org/dl/) package from official release and install following the directions.
 2. As an alternative, Golang can be installed by command line instructions:
 
@@ -84,13 +84,12 @@ echo 'export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)' >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
-Run ```java -version``` again to check whether the default JDK has been setup correctly.   
+Run ```java -version``` again to check whether the default JDK has been set up correctly.   
 
 ## IntelliJ
 IntelliJ is an IDE for Java and other languages.  
 Download IntelliJ [here](https://www.jetbrains.com/idea/download/). Choose community edition.  
-After installing the IDE, you can download the [Golang plugin](https://plugins.jetbrains.com/plugin/9568-go) so that 
-it can understand Golang. (Please choose the correct one for your IDE version)     
+After installing the IDE, you can download the [Golang plugin](https://plugins.jetbrains.com/plugin/9568-go) so that it can understand Golang. (Please choose the correct one for your IDE version)     
 Open IntelliJ. Go to `Preferences`.  
 ![InstalliJ Plugin](./images/intellij_plugin.png)  
 You can use IntelliJ to open the projects. (Use "Open" instead of "Import") . 
@@ -109,7 +108,7 @@ Change your working directory to the downloaded repository, and build the servic
 ```
 docker-compose build
 ```
-If it fails with error message like 
+If it fails with an error message like 
 ```
 INSTALL FAILED: Insufficient free disk space
 ```
@@ -119,11 +118,31 @@ Try to stop the services and prune the unused containers:
 docker-compose down
 docker container prune
 ```
-If it fails with message like
+If it fails with a message like
 ```
 ERROR: Couldn't connect to Docker daemon at http+docker://localhost - is it running?
 ```
 See [here](https://techoverflow.net/2019/03/16/how-to-fix-error-couldnt-connect-to-docker-daemon-at-httpdocker-localhost-is-it-running/).
+If it fails with an error message like:
+```
+WARNING: The HOME variable is not set. Defaulting to a blank string.
+```
+It means you haven't set the `HOME` environment variable, which is used in the `Dockerfile`.
+You may follow the steps below to set the environment variable or update the `Dockerfile` to remove the usage of the variable.  
+The usage is optional. It's just to speed up your maven build when you re-build your docker image.    
+On Unix or Mac,
+```
+export HOME=~
+```
+On Windows, 
+```
+setx HOME %UserProfile%
+```
+, open a new command prompt, and type
+```
+echo %HOME%
+```
+, you should see the path to your home directory.
 # Run the Services
 ```
 docker-compose up -d
