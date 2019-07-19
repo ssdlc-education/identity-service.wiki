@@ -13,10 +13,12 @@ Check if git command line is working.
 git --version
 ```
 
-## Docker
+## Docker and Docker Compose
 Go to [Docker CE](https://docs.docker.com/install/) website.  
 Follow the steps to install docker for your operating system.  
+Then, install [docker compose](https://docs.docker.com/compose/install/).  
 Notice that for Windows versions older than 10, you may need to install docker toolbox.  
+
 
 > These should be all the dependencies you need to install.  
 > The followings are optional but suggested dependencies.  
@@ -100,9 +102,10 @@ Please open the subdirectories instead of the repository of the root. E.g. "back
 git clone https://github.com/verizon-media-2019-ais3/identity-service.git
 cd identity-backend
 ```
+Or, you can download the zip archive of the [repository](https://github.com/verizon-media-2019-ais3/identity-service.git) directly.
 
 It uses dockers to run the services.  
-Build the services.  
+Change your working directory to the downloaded repository, and build the services.  
 ```
 docker-compose build
 ```
