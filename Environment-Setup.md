@@ -122,7 +122,7 @@ If it fails with a message like
 ```
 ERROR: Couldn't connect to Docker daemon at http+docker://localhost - is it running?
 ```
-See [here](https://techoverflow.net/2019/03/16/how-to-fix-error-couldnt-connect-to-docker-daemon-at-httpdocker-localhost-is-it-running/).
+See [here](https://techoverflow.net/2019/03/16/how-to-fix-error-couldnt-connect-to-docker-daemon-at-httpdocker-localhost-is-it-running/).  
 If it fails with an error message like:
 ```
 WARNING: The HOME variable is not set. Defaulting to a blank string.
