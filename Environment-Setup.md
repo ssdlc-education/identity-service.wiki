@@ -17,10 +17,9 @@ git --version
 Go to [Docker CE](https://docs.docker.com/install/) website.  
 Follow the steps to install docker for your operating system.  
 Then, install [docker compose](https://docs.docker.com/compose/install/).  
-Notice that for Windows versions older than 10, you may need to install docker toolbox.  
+Notice that for Windows versions older than 10, you may need to install docker toolbox instead, which will install Docker inside a virtual box VM. Using docker toolbox is also an option if you want to use VT-x, since directly installing Docker on Windows will turn on Hyper-V, and will prevent you from using VT-x. (see [here](https://www.reddit.com/r/Windows10/comments/52diie/why_does_enabling_hyperv_disable_vtx_and/))    
 
-
-> These should be all the dependencies you need to install.  
+> The above should be all the dependencies you need to install.  
 > The followings are optional but suggested dependencies.  
 
 ## Golang
