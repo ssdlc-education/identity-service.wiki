@@ -100,7 +100,7 @@ Please open the subdirectories instead of the repository of the root. E.g. "back
 
 ```Shell
 git clone https://github.com/verizon-media-2019-ais3/identity-service.git
-cd identity-backend
+cd identity-service
 ```
 Or, you can download the zip archive of the [repository](https://github.com/verizon-media-2019-ais3/identity-service.git) directly.
 
