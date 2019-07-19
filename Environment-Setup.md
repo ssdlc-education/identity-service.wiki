@@ -127,7 +127,7 @@ If it fails with an error message like:
 ```
 WARNING: The HOME variable is not set. Defaulting to a blank string.
 ```
-It means you haven't set the `HOME` environment variable, which is used in the `Dockerfile`.
+It means you haven't set the `HOME` environment variable, which is used in the `Dockerfile`.  
 You may follow the steps below to set the environment variable or update the `Dockerfile` to remove the usage of the variable.  
 The usage is optional. It's just to speed up your maven build when you re-build your docker image.    
 On Unix or Mac,
@@ -142,7 +142,7 @@ setx HOME %UserProfile%
 ```
 echo %HOME%
 ```
-, you should see the path to your home directory.
+You should see the path to your home directory.
 # Run the Services
 ```
 docker-compose up -d
