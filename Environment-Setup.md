@@ -32,8 +32,8 @@ But if you want your IDE to have the correct code-complete function, you may fol
 brew install go # MacOS Homebrew
 sudo apt-get install golang-go # Ubuntu
 ```
-If you meet problems on Ubuntu, check [this page](https://github.com/golang/go/wiki/Ubuntu).  
 If you are using Mac, and don't have Homebrew, see the instructions [here](https://brew.sh/).  
+If you meet problems on Ubuntu, check [this page](https://github.com/golang/go/wiki/Ubuntu).  
 
 Remember to check whether `$PATH` is correctly set. 
 
