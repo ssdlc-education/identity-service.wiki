@@ -30,13 +30,10 @@ But if you want your IDE to have the correct code-complete function, you may fol
 
 ```Shell
 brew install go # MacOS Homebrew
-sudo apt-get install go # Ubuntu
+sudo apt-get install golang-go # Ubuntu
 ```
-If you dont have Homebrew, install it by running the following command.
-
-```Shell
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-```
+If you meet problems on Ubuntu, check [this page](https://github.com/golang/go/wiki/Ubuntu).  
+If you are using Mac, and don't have Homebrew, see the instructions [here](https://brew.sh/).  
 
 Remember to check whether `$PATH` is correctly set. 
 
