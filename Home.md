@@ -8,7 +8,7 @@ Before the class (8/1/2019 9am-12pm), AIS3 students *MUST* complete the followin
 
 We will discuss some of these vulnerabilities during the class. However, due to the time constraint, there won’t be time to complete these prerequisites in the class. Please make sure that you complete them before the class. 
 
-If you have any questions, please raise them [here](../issues).
+If you have any questions, please raise them [here](../issues).  
 If you want to get more information about security related career, please contact Ty Lee
 - tylee@verizonmedia.com
 - Line ID: tairjilee
