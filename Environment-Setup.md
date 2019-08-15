@@ -94,10 +94,10 @@ Please open the subdirectories instead of the repository of the root. E.g. "back
 # Get the Code
 
 ```Shell
-git clone https://github.com/verizon-media-2019-ais3/identity-service.git
+git clone https://github.com/ssdlc-education/identity-service.git
 cd identity-service
 ```
-Or, you can download the zip archive of the [repository](https://github.com/verizon-media-2019-ais3/identity-service.git) directly.
+Or, you can download the zip archive of the [repository](https://github.com/ssdlc-education/identity-service.git) directly.
 
 It uses dockers to run the services.  
 Change your working directory to the downloaded repository, and build the services.  
